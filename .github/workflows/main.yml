@@ -20,7 +20,10 @@ jobs:
         run: make lint
 
       - name: Test
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: make test
 
       - name: Format
         run: make format
+      
